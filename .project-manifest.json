@@ -1,0 +1,512 @@
+{
+  "name": "沙线换发",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "ai",
+      "paths": [
+        "domain/ai.js"
+      ],
+      "responsibility": "提供 tactics 的领域规则或数据。",
+      "consumers": [
+        "domain/turn.js"
+      ]
+    },
+    {
+      "id": "attack",
+      "paths": [
+        "domain/attack.js"
+      ],
+      "responsibility": "提供 attack 的领域规则或数据。",
+      "consumers": [
+        "domain/rally.js"
+      ]
+    },
+    {
+      "id": "block",
+      "paths": [
+        "domain/block.js"
+      ],
+      "responsibility": "提供 block 的领域规则或数据。",
+      "consumers": [
+        "domain/rally.js"
+      ]
+    },
+    {
+      "id": "change-ends",
+      "paths": [
+        "domain/change-ends.js"
+      ],
+      "responsibility": "提供 changeEnds 的领域规则或数据。",
+      "consumers": [
+        "domain/turn.js"
+      ]
+    },
+    {
+      "id": "court",
+      "paths": [
+        "domain/court.js"
+      ],
+      "responsibility": "提供 zones、zone、distance、mirror 的领域规则或数据。",
+      "consumers": [
+        "ui/decisions.js",
+        "ui/court.js",
+        "ui/product.js",
+        "domain/decision.js",
+        "domain/reception.js",
+        "domain/block.js"
+      ]
+    },
+    {
+      "id": "decision",
+      "paths": [
+        "domain/decision.js"
+      ],
+      "responsibility": "提供 decision 的领域规则或数据。",
+      "consumers": [
+        "domain/turn.js"
+      ]
+    },
+    {
+      "id": "demo",
+      "paths": [
+        "domain/demo.js"
+      ],
+      "responsibility": "提供 demo 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "fatigue",
+      "paths": [
+        "domain/fatigue.js"
+      ],
+      "responsibility": "提供 exert、rest 的领域规则或数据。",
+      "consumers": [
+        "domain/serve.js",
+        "domain/reception.js",
+        "domain/turn.js",
+        "domain/set.js",
+        "domain/block.js",
+        "domain/attack.js"
+      ]
+    },
+    {
+      "id": "formation",
+      "paths": [
+        "domain/formation.js"
+      ],
+      "responsibility": "提供 formations、formationsLabel 的领域规则或数据。",
+      "consumers": [
+        "ui/decisions.js",
+        "domain/decision.js",
+        "domain/reception.js",
+        "domain/block.js"
+      ]
+    },
+    {
+      "id": "initialize",
+      "paths": [
+        "domain/initialize.js"
+      ],
+      "responsibility": "提供 newMatch 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js",
+        "domain/replay.js"
+      ]
+    },
+    {
+      "id": "line-call",
+      "paths": [
+        "domain/line-call.js"
+      ],
+      "responsibility": "提供 landing 的领域规则或数据。",
+      "consumers": [
+        "domain/serve.js",
+        "domain/attack.js"
+      ]
+    },
+    {
+      "id": "rally",
+      "paths": [
+        "domain/rally.js"
+      ],
+      "responsibility": "提供 rally 的领域规则或数据。",
+      "consumers": [
+        "domain/turn.js"
+      ]
+    },
+    {
+      "id": "random",
+      "paths": [
+        "domain/random.js"
+      ],
+      "responsibility": "提供 roll 的领域规则或数据。",
+      "consumers": [
+        "domain/ai.js",
+        "domain/wind.js"
+      ]
+    },
+    {
+      "id": "reception",
+      "paths": [
+        "domain/reception.js"
+      ],
+      "responsibility": "提供 reception 的领域规则或数据。",
+      "consumers": [
+        "domain/rally.js"
+      ]
+    },
+    {
+      "id": "replay",
+      "paths": [
+        "domain/replay.js"
+      ],
+      "responsibility": "提供 replay 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "rules",
+      "paths": [
+        "domain/rules.js"
+      ],
+      "responsibility": "提供 rules 的领域规则或数据。",
+      "consumers": [
+        "domain/initialize.js"
+      ]
+    },
+    {
+      "id": "scoring",
+      "paths": [
+        "domain/scoring.js"
+      ],
+      "responsibility": "提供 scorePoint 的领域规则或数据。",
+      "consumers": [
+        "tools/workflow.js",
+        "domain/turn.js"
+      ]
+    },
+    {
+      "id": "serve",
+      "paths": [
+        "domain/serve.js"
+      ],
+      "responsibility": "提供 serve 的领域规则或数据。",
+      "consumers": [
+        "domain/rally.js"
+      ]
+    },
+    {
+      "id": "set",
+      "paths": [
+        "domain/set.js"
+      ],
+      "responsibility": "提供 setBall 的领域规则或数据。",
+      "consumers": [
+        "domain/rally.js"
+      ]
+    },
+    {
+      "id": "teams",
+      "paths": [
+        "domain/teams.js"
+      ],
+      "responsibility": "提供 teams 的领域规则或数据。",
+      "consumers": [
+        "domain/initialize.js"
+      ]
+    },
+    {
+      "id": "turn",
+      "paths": [
+        "domain/turn.js"
+      ],
+      "responsibility": "提供 play 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js",
+        "domain/replay.js"
+      ]
+    },
+    {
+      "id": "wind",
+      "paths": [
+        "domain/wind.js"
+      ],
+      "responsibility": "提供 wind、drift 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js",
+        "domain/rally.js",
+        "domain/line-call.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "setup",
+      "name": "初始化比赛",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "initialize",
+        "teams",
+        "rules",
+        "turn"
+      ],
+      "steps": [
+        "使用示例输入进入 initialize 的处理流程",
+        "由 teams、rules、turn 生成或检查业务结果"
+      ],
+      "success": "示例建立两支双人队，少一支队时拒绝比赛配置。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- setup"
+    },
+    {
+      "id": "line",
+      "name": "发球压线结算",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "turn",
+        "serve",
+        "wind",
+        "line-call"
+      ],
+      "steps": [
+        "使用示例输入进入 turn 的处理流程",
+        "由 serve、wind、line-call 生成或检查业务结果"
+      ],
+      "success": "按风向选择边线并强发时，样例判出界并留下原因。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- line"
+    },
+    {
+      "id": "receive",
+      "name": "接发质量",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "turn",
+        "rally",
+        "reception",
+        "formation"
+      ],
+      "steps": [
+        "使用示例输入进入 turn 的处理流程",
+        "由 rally、reception、formation 生成或检查业务结果"
+      ],
+      "success": "示例首球第二次触球是一传，且有可用质量值。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- receive"
+    },
+    {
+      "id": "attack",
+      "name": "组织进攻",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "rally",
+        "reception",
+        "set",
+        "attack"
+      ],
+      "steps": [
+        "使用示例输入进入 rally 的处理流程",
+        "由 reception、set、attack 生成或检查业务结果"
+      ],
+      "success": "同一示例依次经一传和二传形成第四次触球的进攻。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- attack"
+    },
+    {
+      "id": "fatigue",
+      "name": "球员体力",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "turn",
+        "rally",
+        "fatigue"
+      ],
+      "steps": [
+        "使用示例输入进入 turn 的处理流程",
+        "由 rally、fatigue 生成或检查业务结果"
+      ],
+      "success": "首球消耗实际选手的体力，起局快照保持完整。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- fatigue"
+    },
+    {
+      "id": "sideout",
+      "name": "取得发球权",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "turn",
+        "serve",
+        "scoring"
+      ],
+      "steps": [
+        "使用示例输入进入 turn 的处理流程",
+        "由 serve、scoring 生成或检查业务结果"
+      ],
+      "success": "开局方发球出界后，对手取得下一球发球权，轮换位置随之更新。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- sideout"
+    },
+    {
+      "id": "swap",
+      "name": "场端轮转",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "turn",
+        "scoring",
+        "change-ends"
+      ],
+      "steps": [
+        "使用示例输入进入 turn 的处理流程",
+        "由 scoring、change-ends 生成或检查业务结果"
+      ],
+      "success": "总比分达到 5 分时换边，4 分时保持原场端。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- swap"
+    },
+    {
+      "id": "deuce",
+      "name": "胜分与分差",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "initialize",
+        "rules",
+        "scoring"
+      ],
+      "steps": [
+        "使用示例输入进入 initialize 的处理流程",
+        "由 rules、scoring 生成或检查业务结果"
+      ],
+      "success": "8 平后先得一分仍继续，连得第二分后终场。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- deuce"
+    },
+    {
+      "id": "final",
+      "name": "终场保护",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "turn",
+        "scoring",
+        "replay"
+      ],
+      "steps": [
+        "使用示例输入进入 turn 的处理流程",
+        "由 scoring、replay 生成或检查业务结果"
+      ],
+      "success": "终场后的战术输入被拒绝。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- final"
+    },
+    {
+      "id": "replay",
+      "name": "确定性回放",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "replay",
+        "initialize",
+        "turn",
+        "random"
+      ],
+      "steps": [
+        "使用示例输入进入 replay 的处理流程",
+        "由 initialize、turn、random 生成或检查业务结果"
+      ],
+      "success": "相同开局与打法重建完整终场状态，非法落区被拒绝。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- replay"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "setup",
+        "name": "初始化比赛",
+        "workflow_ids": [
+          "setup"
+        ],
+        "description": "示例建立两支双人队，少一支队时拒绝比赛配置。"
+      },
+      {
+        "id": "line",
+        "name": "发球压线结算",
+        "workflow_ids": [
+          "line"
+        ],
+        "description": "按风向选择边线并强发时，样例判出界并留下原因。"
+      },
+      {
+        "id": "receive",
+        "name": "接发质量",
+        "workflow_ids": [
+          "receive"
+        ],
+        "description": "示例首球第二次触球是一传，且有可用质量值。"
+      },
+      {
+        "id": "attack",
+        "name": "组织进攻",
+        "workflow_ids": [
+          "attack"
+        ],
+        "description": "同一示例依次经一传和二传形成第四次触球的进攻。"
+      },
+      {
+        "id": "fatigue",
+        "name": "球员体力",
+        "workflow_ids": [
+          "fatigue"
+        ],
+        "description": "首球消耗实际选手的体力，起局快照保持完整。"
+      },
+      {
+        "id": "sideout",
+        "name": "取得发球权",
+        "workflow_ids": [
+          "sideout"
+        ],
+        "description": "开局方发球出界后，对手取得下一球发球权，轮换位置随之更新。"
+      },
+      {
+        "id": "swap",
+        "name": "场端轮转",
+        "workflow_ids": [
+          "swap"
+        ],
+        "description": "总比分达到 5 分时换边，4 分时保持原场端。"
+      },
+      {
+        "id": "deuce",
+        "name": "胜分与分差",
+        "workflow_ids": [
+          "deuce"
+        ],
+        "description": "8 平后先得一分仍继续，连得第二分后终场。"
+      },
+      {
+        "id": "final",
+        "name": "终场保护",
+        "workflow_ids": [
+          "final"
+        ],
+        "description": "终场后的战术输入被拒绝。"
+      },
+      {
+        "id": "replay",
+        "name": "确定性回放",
+        "workflow_ids": [
+          "replay"
+        ],
+        "description": "相同开局与打法重建完整终场状态，非法落区被拒绝。"
+      }
+    ]
+  }
+}

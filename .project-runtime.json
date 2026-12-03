@@ -1,0 +1,52 @@
+{
+  "language": "JavaScript",
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "runtime": "Node.js 22",
+  "build_command": "npm run build",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "setup",
+      "command": "npm run check -- setup"
+    },
+    {
+      "workflow_id": "line",
+      "command": "npm run check -- line"
+    },
+    {
+      "workflow_id": "receive",
+      "command": "npm run check -- receive"
+    },
+    {
+      "workflow_id": "attack",
+      "command": "npm run check -- attack"
+    },
+    {
+      "workflow_id": "fatigue",
+      "command": "npm run check -- fatigue"
+    },
+    {
+      "workflow_id": "sideout",
+      "command": "npm run check -- sideout"
+    },
+    {
+      "workflow_id": "swap",
+      "command": "npm run check -- swap"
+    },
+    {
+      "workflow_id": "deuce",
+      "command": "npm run check -- deuce"
+    },
+    {
+      "workflow_id": "final",
+      "command": "npm run check -- final"
+    },
+    {
+      "workflow_id": "replay",
+      "command": "npm run check -- replay"
+    }
+  ]
+}

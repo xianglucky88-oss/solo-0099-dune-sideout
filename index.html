@@ -1,0 +1,7 @@
+<!doctype html>
+ <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>沙线换发</title><link rel="stylesheet" href="/style.css"></head>
+ <body><header><h1>沙线换发</h1><p>选定落点与阵型，打完一场双人沙排。</p></header>
+ <main>
+<div class="layout"><section><h2 id="score"></h2><canvas id="court" aria-label="沙排场区及球的落点"></canvas><p id="phase"></p></section><section class="surface"><h2>本球战术</h2><div id="decision"></div><div id="downloads"></div></section></div>
+<h2>球局记录</h2><div id="log" class="data"></div><details><summary>JSON 素材</summary><div class="controls"><button id="sample">载入示例</button><label>导入文件 <input id="upload" type="file" accept=".json,application/json"></label></div><label for="source">素材内容</label><textarea id="source" spellcheck="false" rows="6"></textarea><button id="apply">开始新比赛</button></details><p id="status" role="status"></p></main>
+ <script type="module" src="/ui/start.js"></script></body></html>
