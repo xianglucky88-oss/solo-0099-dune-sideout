@@ -27,9 +27,10 @@
       "paths": [
         "domain/block.js"
       ],
-      "responsibility": "提供 block 的领域规则或数据。",
+      "responsibility": "提供 blocking、block 的领域规则或数据。",
       "consumers": [
-        "domain/rally.js"
+        "domain/rally.js",
+        "domain/timed-rally.js"
       ]
     },
     {
@@ -40,6 +41,17 @@
       "responsibility": "提供 changeEnds 的领域规则或数据。",
       "consumers": [
         "domain/turn.js"
+      ]
+    },
+    {
+      "id": "clock",
+      "paths": [
+        "domain/clock.js"
+      ],
+      "responsibility": "提供 clock 的领域规则或数据。",
+      "consumers": [
+        "domain/timed.js",
+        "domain/schedule.js"
       ]
     },
     {
@@ -72,7 +84,7 @@
       "paths": [
         "domain/demo.js"
       ],
-      "responsibility": "提供 demo 的领域规则或数据。",
+      "responsibility": "提供 demo、timedDemo 的领域规则或数据。",
       "consumers": [
         "ui/product.js",
         "tools/workflow.js"
@@ -83,14 +95,15 @@
       "paths": [
         "domain/fatigue.js"
       ],
-      "responsibility": "提供 exert、rest 的领域规则或数据。",
+      "responsibility": "提供 RECOVERY、exert、recover、rest 的领域规则或数据。",
       "consumers": [
         "domain/serve.js",
         "domain/reception.js",
         "domain/turn.js",
         "domain/set.js",
         "domain/block.js",
-        "domain/attack.js"
+        "domain/attack.js",
+        "domain/timed.js"
       ]
     },
     {
@@ -182,6 +195,17 @@
       ]
     },
     {
+      "id": "schedule",
+      "paths": [
+        "domain/schedule.js"
+      ],
+      "responsibility": "提供 schedule 的领域规则或数据。",
+      "consumers": [
+        "ui/planner.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
       "id": "scoring",
       "paths": [
         "domain/scoring.js"
@@ -220,6 +244,29 @@
       "responsibility": "提供 teams 的领域规则或数据。",
       "consumers": [
         "domain/initialize.js"
+      ]
+    },
+    {
+      "id": "timed",
+      "paths": [
+        "domain/timed.js"
+      ],
+      "responsibility": "提供 newTimedMatch、playTimed、timedReplay 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "ui/planner.js",
+        "tools/workflow.js",
+        "domain/schedule.js"
+      ]
+    },
+    {
+      "id": "timed-rally",
+      "paths": [
+        "domain/timed-rally.js"
+      ],
+      "responsibility": "提供 simulateRally 的领域规则或数据。",
+      "consumers": [
+        "domain/timed.js"
       ]
     },
     {
@@ -423,6 +470,60 @@
       "success": "相同开局与打法重建完整终场状态，非法落区被拒绝。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- replay"
+    },
+    {
+      "id": "timed",
+      "name": "限时哨刻",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "timed",
+        "timed-rally",
+        "clock",
+        "scoring"
+      ],
+      "steps": [
+        "使用带限时配置的示例输入进入 timed 的处理流程",
+        "由 timed-rally、clock、scoring 生成或检查业务结果"
+      ],
+      "success": "场号 3644458021 首球强发出界：3 刻终场只记截断且未记出界分，4 刻照记得分耗力 92，6 刻间歇回力 2 点至 94，后两局对方发球且均未换边。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- timed"
+    },
+    {
+      "id": "whistle",
+      "name": "间歇鸣哨",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "timed",
+        "timed-rally",
+        "clock",
+        "fatigue",
+        "change-ends"
+      ],
+      "steps": [
+        "使用未决局示例输入进入 timed 的处理流程",
+        "由 timed-rally、clock、fatigue、change-ends 生成或检查业务结果"
+      ],
+      "success": "第五球扣力后至少一人不超过 94 的未决局，第五次得分后 5、10、11 刻鸣哨：分照记，回力 5、11（受上限），仅 11 刻局换边并开第六球未完成发球；停在间歇第 5 刻核对已得分、回力五点、尚未换边。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- whistle"
+    },
+    {
+      "id": "timetable",
+      "name": "赛前择表",
+      "entry": "ui/planner.js 与 tools/workflow.js",
+      "module_ids": [
+        "schedule",
+        "timed",
+        "clock"
+      ],
+      "steps": [
+        "使用首球出界示例输入进入 schedule 的处理流程",
+        "由 schedule、timed、clock 生成或检查业务结果"
+      ],
+      "success": "首间歇只可缩至 2 刻：10 刻终场完成第二球发球只能缩（开球 94，留原间歇 96），加至少 95 各自可达但联合无解，单项超限报单项不可达，12 刻终场无需缩短。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- timetable"
     }
   ],
   "complexity": {
@@ -506,6 +607,30 @@
           "replay"
         ],
         "description": "相同开局与打法重建完整终场状态，非法落区被拒绝。"
+      },
+      {
+        "id": "timed",
+        "name": "限时哨刻",
+        "workflow_ids": [
+          "timed"
+        ],
+        "description": "场号 3644458021 首球强发出界：3 刻终场只记截断且未记出界分，4 刻照记得分耗力 92，6 刻间歇回力 2 点至 94，后两局对方发球且均未换边。"
+      },
+      {
+        "id": "whistle",
+        "name": "间歇鸣哨",
+        "workflow_ids": [
+          "whistle"
+        ],
+        "description": "第五球扣力后至少一人不超过 94 的未决局，第五次得分后 5、10、11 刻鸣哨：分照记，回力 5、11（受上限），仅 11 刻局换边并开第六球未完成发球；停在间歇第 5 刻核对已得分、回力五点、尚未换边。"
+      },
+      {
+        "id": "timetable",
+        "name": "赛前择表",
+        "workflow_ids": [
+          "timetable"
+        ],
+        "description": "首间歇只可缩至 2 刻：10 刻终场完成第二球发球只能缩（开球 94，留原间歇 96），加至少 95 各自可达但联合无解，单项超限报单项不可达，12 刻终场无需缩短。"
       }
     ]
   }

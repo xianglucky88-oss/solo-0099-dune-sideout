@@ -1,6 +1,6 @@
 import {byId} from './document.js';
 import {parseDraft, readDraft} from './editor.js';
-import {demo, run, mount} from './product.js';
+import {demo, timedDemo, run, mount} from './product.js';
 const editor = byId('source');
 const status = byId('status');
 const sample = () => { editor.value = JSON.stringify(demo()); };
@@ -15,6 +15,7 @@ function renderDraft() {
 }
 byId('apply').addEventListener('click', renderDraft);
 byId('sample').addEventListener('click', () => { sample(); renderDraft(); });
+byId('sampletimed').addEventListener('click', () => { editor.value = JSON.stringify(timedDemo()); renderDraft(); });
 byId('upload').addEventListener('change', async (event) => {
   const input = event.currentTarget;
   try {

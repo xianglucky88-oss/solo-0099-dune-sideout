@@ -47,6 +47,18 @@
     {
       "workflow_id": "replay",
       "command": "npm run check -- replay"
+    },
+    {
+      "workflow_id": "timed",
+      "command": "npm run check -- timed"
+    },
+    {
+      "workflow_id": "whistle",
+      "command": "npm run check -- whistle"
+    },
+    {
+      "workflow_id": "timetable",
+      "command": "npm run check -- timetable"
     }
   ]
 }
