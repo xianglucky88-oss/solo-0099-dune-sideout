@@ -19,7 +19,7 @@ export function rally(state, plans) {
     if (pass.quality === 0) return finish(1 - side, '一传落地');
     const set = setBall(team, pass);
     touches.push({kind:'二传',side,player:set.setter,zone:null,quality:set.quality});
-    ball = attack(team, pass.passer, set, plans[side], gust * (side ? -1 : 1));
+    ball = attack(team, pass.passer, set, plans[side], gust * (side ? -1 : 1), state.timeout?.forceSafe?.[side] ?? []);
     touches.push({kind:'进攻',side,player:pass.passer,zone:ball.zone,quality:ball.difficulty,force:ball.force});
     if (ball.zone === null) return finish(1 - side, '进攻出界');
     const attempt = block(state.teams[1 - side], plans[1 - side], ball);
