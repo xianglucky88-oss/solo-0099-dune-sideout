@@ -134,9 +134,12 @@
       "paths": [
         "domain/rally.js"
       ],
-      "responsibility": "提供 rally 的领域规则或数据。",
+      "responsibility": "提供 rally、lastShotOrdinal 的领域规则或数据。",
       "consumers": [
-        "domain/turn.js"
+        "domain/turn.js",
+        "domain/review.js",
+        "domain/verify.js",
+        "tools/workflow.js"
       ]
     },
     {
@@ -169,6 +172,70 @@
       "consumers": [
         "ui/product.js",
         "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "review",
+      "paths": [
+        "domain/review.js"
+      ],
+      "responsibility": "提供裁判复核裁定与两条球路重放的领域规则。",
+      "consumers": [
+        "domain/replay.js",
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "settle",
+      "paths": [
+        "domain/settle.js"
+      ],
+      "responsibility": "提供此前正式状态快照与单条球路结算（比分、球权、场端、恢复）。",
+      "consumers": [
+        "domain/turn.js",
+        "domain/review.js",
+        "domain/verify.js"
+      ]
+    },
+    {
+      "id": "verify",
+      "paths": [
+        "domain/verify.js"
+      ],
+      "responsibility": "凭本场、球次、裁定、实际战术、击球规则与此前正式状态核证两条球路。",
+      "consumers": [
+        "domain/replay.js"
+      ]
+    },
+    {
+      "id": "review-panel",
+      "paths": [
+        "ui/review-panel.js"
+      ],
+      "responsibility": "提供裁判复核操作面板。",
+      "consumers": [
+        "ui/product.js"
+      ]
+    },
+    {
+      "id": "branch-switch",
+      "paths": [
+        "ui/branch-switch.js"
+      ],
+      "responsibility": "提供正式球路与原判球路的视图切换。",
+      "consumers": [
+        "ui/product.js"
+      ]
+    },
+    {
+      "id": "branch-view",
+      "paths": [
+        "ui/branch-view.js"
+      ],
+      "responsibility": "整理两条球路在赛表中的局分、场端与触球展示。",
+      "consumers": [
+        "ui/product.js"
       ]
     },
     {
@@ -423,6 +490,76 @@
       "success": "相同开局与打法重建完整终场状态，非法落区被拒绝。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- replay"
+    },
+    {
+      "id": "review_overturn",
+      "name": "改判续打与换边",
+      "entry": "tools/workflow.js",
+      "module_ids": [
+        "review",
+        "rally",
+        "settle",
+        "verify"
+      ],
+      "steps": [
+        "构造三比一、对手发球的此前正式状态并打出发球出界球",
+        "改判到合法边格后从该落格续打，核对正式局分、场端与发球难度"
+      ],
+      "success": "原判四比一终局，改判边格并由对手赢球后正式局三比二换边，发球难度保留。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- review_overturn"
+    },
+    {
+      "id": "review_verdicts",
+      "name": "三种裁定与撤力",
+      "entry": "tools/workflow.js",
+      "module_ids": [
+        "review",
+        "rally",
+        "fatigue",
+        "settle"
+      ],
+      "steps": [
+        "分别执行维持、出界、界内三种裁定并对比两条球路",
+        "用同一界内发球对比界内续打与改判出界的接发耗力"
+      ],
+      "success": "改判出界只剩发球触球且接发队体力不消耗，非法裁定与落格被拒绝。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- review_verdicts"
+    },
+    {
+      "id": "review_replay",
+      "name": "复核回放续盘",
+      "entry": "tools/workflow.js",
+      "module_ids": [
+        "replay",
+        "verify",
+        "review",
+        "turn"
+      ],
+      "steps": [
+        "保存含 records 的核证回放并重新打开",
+        "核对两条球路、原判终局与续打的发球人和体力，并验证旧纯指令回放"
+      ],
+      "success": "核证回放重建两条球路，原判终局可独立查看，重开后按正式状态接续，旧回放照常打开。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- review_replay"
+    },
+    {
+      "id": "review_tamper",
+      "name": "篡改在错球停下",
+      "entry": "tools/workflow.js",
+      "module_ids": [
+        "replay",
+        "verify"
+      ],
+      "steps": [
+        "互换两球裁定证据、仅篡改原判分支体力，并制造缺支、球次错置与换边不符",
+        "确认核证在最早错球失败并回退到此前正式状态"
+      ],
+      "success": "各类篡改均在最早错球停下，未篡改文档通过核证。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- review_tamper"
     }
   ],
   "complexity": {

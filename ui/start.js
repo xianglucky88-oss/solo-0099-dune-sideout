@@ -8,7 +8,7 @@ function renderDraft() {
   try {
     const result = run(parseDraft(editor));
     mount(result);
-    status.textContent = '已更新';
+    status.textContent = result.error ? result.error.message : '已更新';
   } catch (error) {
     status.textContent = error.message;
   }

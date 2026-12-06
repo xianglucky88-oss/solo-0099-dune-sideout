@@ -47,6 +47,22 @@
     {
       "workflow_id": "replay",
       "command": "npm run check -- replay"
+    },
+    {
+      "workflow_id": "review_overturn",
+      "command": "npm run check -- review_overturn"
+    },
+    {
+      "workflow_id": "review_verdicts",
+      "command": "npm run check -- review_verdicts"
+    },
+    {
+      "workflow_id": "review_replay",
+      "command": "npm run check -- review_replay"
+    },
+    {
+      "workflow_id": "review_tamper",
+      "command": "npm run check -- review_tamper"
     }
   ]
 }
