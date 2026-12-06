@@ -14,13 +14,6 @@ npm start
 
 打开 `http://127.0.0.1:8080`。端口冲突时可以执行 `PORT=8081 npm start`。如需从其他机器访问，请按部署环境设置 `HOST`。
 
-```sh
-docker build -t dune-sideout .
-docker run --rm -p 127.0.0.1:8080:8080 dune-sideout
-```
-
-Docker 构建需要本地已有 `node:22-bookworm` 镜像或能从镜像仓库拉取它。
-
 ## 使用
 
 在「本球战术」选择阵型、落点和击球强度，打出一球，再查看比分和逐触球记录。可下载回放并从「JSON 素材」导入。「JSON 素材」中可编辑示例数据，也可上传同结构 JSON 后应用。
