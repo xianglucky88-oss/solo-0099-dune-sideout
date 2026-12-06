@@ -246,6 +246,76 @@
         "domain/rally.js",
         "domain/line-call.js"
       ]
+    },
+    {
+      "id": "practice-tickets",
+      "paths": [
+        "domain/practice/tickets.js"
+      ],
+      "responsibility": "枚举签号分配，最大化对方任择时本方赢签下限，同分按战术顺序字典序优先；维护连排区间与票号映射。",
+      "consumers": [
+        "domain/practice/prepare.js",
+        "domain/practice/session.js",
+        "tools/workflow.js",
+        "tools/drill-case.js"
+      ]
+    },
+    {
+      "id": "practice-prepare",
+      "paths": [
+        "domain/practice/prepare.js"
+      ],
+      "responsibility": "归一陪练配置与开局体力，冻结开球态并对每对战术克隆试打，提取赢家与决定触球，生成备战表。",
+      "consumers": [
+        "ui/practice.js",
+        "domain/practice/session.js",
+        "tools/drill-case.js",
+        "tools/drill.js"
+      ]
+    },
+    {
+      "id": "practice-settle",
+      "paths": [
+        "domain/practice/settle.js"
+      ],
+      "responsibility": "按锁定对方战术与抽中本方战术结算一球，复用 rally、scoring、changeEnds、fatigue，并写陪练核对记录。",
+      "consumers": [
+        "domain/practice/session.js",
+        "domain/replay.js"
+      ]
+    },
+    {
+      "id": "practice-session",
+      "paths": [
+        "domain/practice/session.js"
+      ],
+      "responsibility": "陪练单据状态机：对方锁定、报票、越界重交保留锁定、普通开球/已结算失效、另开同局。",
+      "consumers": [
+        "ui/practice.js",
+        "tools/drill-case.js"
+      ]
+    },
+    {
+      "id": "practice-preset",
+      "paths": [
+        "domain/practice/preset.js"
+      ],
+      "responsibility": "题设陪练预设：场号 3644458021、左风首球、本方先发、体力 29/29 与 100/100 及四套战术。",
+      "consumers": [
+        "ui/practice.js",
+        "tools/drill-case.js",
+        "tools/drill.js"
+      ]
+    },
+    {
+      "id": "practice-ui",
+      "paths": [
+        "ui/practice.js"
+      ],
+      "responsibility": "陪练配置表单、备战表、锁定报票流程、混播回放下载与核对结果渲染。",
+      "consumers": [
+        "ui/product.js"
+      ]
     }
   ],
   "workflows": [
@@ -423,6 +493,45 @@
       "success": "相同开局与打法重建完整终场状态，非法落区被拒绝。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- replay"
+    },
+    {
+      "id": "tickets",
+      "name": "签号最优分配",
+      "entry": "domain/practice/tickets.js 与 tools/workflow.js",
+      "module_ids": [
+        "practice-tickets"
+      ],
+      "steps": [
+        "对题设胜负矩阵与随机小矩阵枚举全部连排分配",
+        "以最大赢签下限、同分字典序优先为目标求解并与暴力对拍"
+      ],
+      "success": "三签对两套互克战术分得 2、1 张且下限 1；一签时下限 0 且优先第一套；越界参数被拒绝。",
+      "failure": "运行 npm run check -- tickets 时断言失败。",
+      "verification": "npm run check -- tickets"
+    },
+    {
+      "id": "drill",
+      "name": "一球一抽陪练",
+      "entry": "domain/practice/*、ui/practice.js 与 tools/drill-case.js",
+      "module_ids": [
+        "practice-preset",
+        "practice-prepare",
+        "practice-tickets",
+        "practice-settle",
+        "practice-session",
+        "practice-ui",
+        "replay"
+      ],
+      "steps": [
+        "载入场号 3644458021 题设：左风首球、本方先发、体力 29/29 与 100/100",
+        "冻结开球态逐对试打四组战术并求解 2/1 签分配",
+        "锁后排报四号验证越界保留锁定；报二号验证拦网得分与体力 [25,28]/[100,92]",
+        "另开同局报三号验证对方得分发球与体力 [15,33]/[100,88]",
+        "续打普通球并校验普通/陪练混播回放"
+      ],
+      "success": "全部题设数字与混播回放核对成立，npm run check -- drill 通过，npm run drill 打印完整笔录。",
+      "failure": "运行 npm run check -- drill 或 node tools/drill.js 时断言失败。",
+      "verification": "npm run check -- drill"
     }
   ],
   "complexity": {
@@ -506,6 +615,22 @@
           "replay"
         ],
         "description": "相同开局与打法重建完整终场状态，非法落区被拒绝。"
+      },
+      {
+        "id": "tickets",
+        "name": "签号分配优化",
+        "workflow_ids": [
+          "tickets"
+        ],
+        "description": "枚举 1–16 张签在 1–6 套战术间的连排分配，最大化对方任选时的赢签下限，同分按战术顺序优先。"
+      },
+      {
+        "id": "drill",
+        "name": "一球一抽陪练",
+        "workflow_ids": [
+          "drill"
+        ],
+        "description": "冻结开球态逐对真实试打、锁定选项、编号报票、越界重交与失效规则、一球结算沿用比分发球换边恢复，并混播核对回放。"
       }
     ]
   }
